@@ -13,9 +13,20 @@ public class Timer : MonoBehaviour
 
     float timerValue;
 
+    // Reference to your AudioSource component
+    public AudioSource audioSource;
+    bool songSpeededUp = false;
+
     void Update()
     {
         UpdateTimer();
+
+        // Check if it's time to speed up the song
+        if (!songSpeededUp && timerValue < timeToCompleteQuestion * 0.4f)
+        {
+            SpeedUpSong();
+            songSpeededUp = true;
+        }
     }
 
     public void CancelTimer()
@@ -51,6 +62,16 @@ public class Timer : MonoBehaviour
                 timerValue = timeToCompleteQuestion;
                 loadNextQuestion = true;
             }
+        }
+    }
+
+    // Function to speed up the song
+    void SpeedUpSong()
+    {
+        if (audioSource != null)
+        {
+            // Increase the pitch to speed up the song
+            audioSource.pitch = 1.5f; // You can adjust this value as needed
         }
     }
 }
