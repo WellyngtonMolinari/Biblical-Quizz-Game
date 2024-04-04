@@ -12,7 +12,6 @@ public class Quiz : MonoBehaviour
     QuestionSO currentQuestion;
 
     [Header("Answers")]
-    // array to store all answers buttons gameObjects 
     [SerializeField] GameObject[] answerButtons;
     int correctAnswerIndex;
     bool hasAnsweredEarly = true;
@@ -25,7 +24,6 @@ public class Quiz : MonoBehaviour
 
     [Header("Timer")]
     [SerializeField] Image timerImage;
-    // call the Timer.cs script 
     Timer timer;
 
     [Header("Scoring")]
@@ -35,14 +33,17 @@ public class Quiz : MonoBehaviour
     [Header("Progress Bar")]
     [SerializeField] Slider progressBar;
 
+    [Header("Sound Effects Manager")]
+    [SerializeField] SFXManager sfxManager;
+
     public bool isComplete;
 
     void Awake()
     {
         timer = FindObjectOfType<Timer>();
         scoreKeeper = FindAnyObjectByType<ScoreKeeper>();
-        progressBar.maxValue = questions.Count-1;
-        progressBar.minValue = 0; // Add this line to slider start at position 0
+        progressBar.maxValue = questions.Count - 1;
+        progressBar.minValue = 0;
         progressBar.value = 0;
     }
 
@@ -79,6 +80,15 @@ public class Quiz : MonoBehaviour
         timer.CancelTimer();
 
         scoreText.text = "Pontuação: " + scoreKeeper.CalculateScore() + "%";
+
+        if (index == currentQuestion.GetCorrectAnswerIndex())
+        {
+            SFXManager.instance.PlaySFX(0); // Play correct sound effect
+        }
+        else
+        {
+            SFXManager.instance.PlaySFX(1); // Play wrong sound effect
+        }
     }
 
     private void DisplayAnswer(int index)
@@ -175,5 +185,4 @@ public class Quiz : MonoBehaviour
             buttonImage.sprite = defaultAnswerSprite;
         }
     }
-
 }

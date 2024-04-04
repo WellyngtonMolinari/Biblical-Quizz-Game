@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dafdf6e3a5fe37b4cb89b71d189bcb74, type: 3}
   m_Name: Question 8
   m_EditorClassIdentifier: 
-  question: "Quem foi lan\xE7ado na cova dos le\xF5es?"
+  question: Quando Jesus nasceu, onde Ele foi colocado?
   answers:
-  - Pedro
-  - Paulo
-  - "Jos\xE9"
-  - Daniel
-  correctAnswerIndex: 3
+  - Foi colocado numa cama.
+  - Foi colocado numa manjedoura.
+  - Foi colocado em um trono.
+  - "Foi colocado no ch\xE3o."
+  correctAnswerIndex: 1

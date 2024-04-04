@@ -21,7 +21,7 @@ public class Timer : MonoBehaviour
     {
         UpdateTimer();
 
-        if (!gameEnded && !songSpeededUp && timerValue < timeToCompleteQuestion * 0.4f)
+        if (!gameEnded && !songSpeededUp && timerValue < timeToCompleteQuestion * 0.4f && isAnsweringQuestion)
         {
             SpeedUpSong();
             songSpeededUp = true;
@@ -48,6 +48,9 @@ public class Timer : MonoBehaviour
                 isAnsweringQuestion = false;
                 timerValue = timeToShowCorrectAnswer;
                 ResetSongSpeed();
+
+                // Play the wrong answer audio when the timer runs out
+                SFXManager.instance.PlaySFX(1); // Play wrong sound effect
             }
         }
         else
@@ -82,10 +85,9 @@ public class Timer : MonoBehaviour
         }
     }
 
-    // Call this function to indicate that the game has ended
     public void EndGame()
     {
         gameEnded = true;
-        ResetSongSpeed(); // Ensure the song speed is reset to normal at the end of the game
+        ResetSongSpeed();
     }
 }
