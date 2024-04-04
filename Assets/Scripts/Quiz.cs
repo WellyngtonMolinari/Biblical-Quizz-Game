@@ -33,8 +33,6 @@ public class Quiz : MonoBehaviour
     [Header("Progress Bar")]
     [SerializeField] Slider progressBar;
 
-    [Header("Sound Effects Manager")]
-    [SerializeField] SFXManager sfxManager;
 
     public bool isComplete;
 

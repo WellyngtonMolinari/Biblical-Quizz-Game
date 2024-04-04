@@ -16,6 +16,7 @@ public class Timer : MonoBehaviour
     public AudioSource audioSource;
     bool songSpeededUp = false;
     bool gameEnded = false;
+    bool hasAnswered = false; // Add this line to track if an answer has been selected
 
     void Update()
     {
@@ -33,7 +34,7 @@ public class Timer : MonoBehaviour
         timerValue = 0;
     }
 
-    void UpdateTimer()
+void UpdateTimer()
     {
         timerValue -= Time.deltaTime;
 
@@ -49,8 +50,11 @@ public class Timer : MonoBehaviour
                 timerValue = timeToShowCorrectAnswer;
                 ResetSongSpeed();
 
-                // Play the wrong answer audio when the timer runs out
-                SFXManager.instance.PlaySFX(1); // Play wrong sound effect
+                // Check if an answer has been selected
+                if (!hasAnswered)
+                {
+                    SFXManager.instance.PlaySFX(1); // Play wrong sound effect
+                }
             }
         }
         else
@@ -67,6 +71,12 @@ public class Timer : MonoBehaviour
                 songSpeededUp = false;
             }
         }
+    }
+
+    // Add a method to set the hasAnswered flag
+    public void SetAnswered(bool answered)
+    {
+        hasAnswered = answered;
     }
 
     void SpeedUpSong()
