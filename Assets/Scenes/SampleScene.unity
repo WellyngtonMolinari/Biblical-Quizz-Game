@@ -310,7 +310,6 @@ MonoBehaviour:
   timerImage: {fileID: 663247510}
   scoreText: {fileID: 1402313281}
   progressBar: {fileID: 924420862}
-  sfxManager: {fileID: 0}
   isComplete: 0
 --- !u!114 &81216185
 MonoBehaviour:
@@ -1391,6 +1390,7 @@ GameObject:
   - component: {fileID: 663247509}
   - component: {fileID: 663247511}
   - component: {fileID: 663247510}
+  - component: {fileID: 663247512}
   m_Layer: 5
   m_Name: TimerImage
   m_TagString: Untagged
@@ -1455,6 +1455,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663247508}
   m_CullTransparentMesh: 1
+--- !u!114 &663247512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663247508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7aadd0e0953c5e468b9ecc78079c2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timerImage: {fileID: 663247510}
+  timerScript: {fileID: 1577566133}
+  warningThreshold: 0.4
+  animationDuration: 0.5
+  normalScale: {x: 1, y: 1, z: 1}
+  enlargedScale: {x: 1.5, y: 1.5, z: 1}
 --- !u!1 &699360650
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,7 +2467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66a9acc0b616e614ca903a091057d060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeToCompleteQuestion: 15
+  timeToCompleteQuestion: 10
   timeToShowCorrectAnswer: 4
   loadNextQuestion: 0
   isAnsweringQuestion: 0

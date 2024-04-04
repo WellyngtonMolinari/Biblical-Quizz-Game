@@ -76,6 +76,9 @@ public class Quiz : MonoBehaviour
         hasAnsweredEarly = true;
         SetButtonsState(false);
         timer.CancelTimer();
+        
+        // Set hasAnswered to true after displaying the answer
+        timer.SetAnswered(true);
 
         scoreText.text = "Pontuação: " + scoreKeeper.CalculateScore() + "%";
 
@@ -88,6 +91,7 @@ public class Quiz : MonoBehaviour
             SFXManager.instance.PlaySFX(1); // Play wrong sound effect
         }
     }
+
 
     private void DisplayAnswer(int index)
     {

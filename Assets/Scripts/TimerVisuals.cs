@@ -57,5 +57,10 @@ public class TimerVisual : MonoBehaviour
                 timerImage.rectTransform.localScale = normalScale;
             }
         }
+        else
+        {
+            // Reset to normal size if the song is not running at high speed
+            timerImage.rectTransform.localScale = normalScale;
+        }
     }
 }
