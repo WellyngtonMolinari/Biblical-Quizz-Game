@@ -15,13 +15,13 @@ public class Timer : MonoBehaviour
 
     public AudioSource audioSource;
     bool songSpeededUp = false;
+    bool gameEnded = false;
 
     void Update()
     {
         UpdateTimer();
 
-        // Check if it's time to speed up the song
-        if (!songSpeededUp && timerValue < timeToCompleteQuestion * 0.4f)
+        if (!gameEnded && !songSpeededUp && timerValue < timeToCompleteQuestion * 0.4f)
         {
             SpeedUpSong();
             songSpeededUp = true;
@@ -47,7 +47,7 @@ public class Timer : MonoBehaviour
             {
                 isAnsweringQuestion = false;
                 timerValue = timeToShowCorrectAnswer;
-                ResetSongSpeed(); // Reset song speed when showing correct answer
+                ResetSongSpeed();
             }
         }
         else
@@ -61,7 +61,7 @@ public class Timer : MonoBehaviour
                 isAnsweringQuestion = true;
                 timerValue = timeToCompleteQuestion;
                 loadNextQuestion = true;
-                songSpeededUp = false; // Reset song speed flag for next question
+                songSpeededUp = false;
             }
         }
     }
@@ -78,7 +78,14 @@ public class Timer : MonoBehaviour
     {
         if (audioSource != null)
         {
-            audioSource.pitch = 1f; // Reset pitch to normal
+            audioSource.pitch = 1f;
         }
+    }
+
+    // Call this function to indicate that the game has ended
+    public void EndGame()
+    {
+        gameEnded = true;
+        ResetSongSpeed(); // Ensure the song speed is reset to normal at the end of the game
     }
 }
