@@ -54,7 +54,10 @@ void UpdateTimer()
                 if (!hasAnswered)
                 {
                     SFXManager.instance.PlaySFX(1); // Play wrong sound effect
+                    hasAnswered = false;
                 }
+                
+                hasAnswered = false;
             }
         }
         else

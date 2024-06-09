@@ -122,7 +122,6 @@ public class Quiz : MonoBehaviour
         }
     }
 
-
     private void DisplayQuestion()
     {
         questionText.text = currentQuestion.GetQuestion();
